@@ -25,6 +25,9 @@
         programs.ruff.format = true;
         programs.ruff.check = true;
         programs.shfmt.enable = true;
+        # treefmt-nix stopped setting these by default (numtide/treefmt-nix#561)
+        programs.shfmt.indent_size = 2;
+        programs.shfmt.simplify = true;
         programs.yamlfmt.enable = true;
         settings.formatter.shfmt.includes = [
           "*.envrc"
