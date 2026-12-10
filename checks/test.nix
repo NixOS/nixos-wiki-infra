@@ -103,6 +103,9 @@
         rc = "http://nixos-wiki.example.com/w/index.php?title=Special:RecentChanges&from=1"
         codes = wiki.succeed(f"for i in $(seq 40); do curl -s -o /dev/null -w '%{{http_code}} ' '{rc}'; done")
         assert "429" in codes, codes
+        # Let the per-IP bucket (10r/s, burst 20) drain: on fast builders the
+        # anonymous flood above fills it and sessions would hit it too.
+        wiki.succeed("sleep 3")
         codes = wiki.succeed(f"for i in $(seq 40); do curl -s -o /dev/null -w '%{{http_code}} ' -H 'Cookie: mediawiki_session=x' '{rc}'; done")
         assert "429" not in codes, codes
 
