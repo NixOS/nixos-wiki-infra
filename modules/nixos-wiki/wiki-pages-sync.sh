@@ -46,7 +46,7 @@ To edit this page, modify the file: $filename
 Source: https://github.com/NixOS/nixos-wiki-infra/blob/main/pages/$filename"
 
   # Use appropriate comment syntax based on page type
-  if [[ $filename == *.css.wiki ]]; then
+  if [[ $filename == *.css.wiki || $filename == *.js.wiki ]]; then
     content_with_comment="/*
 $comment_text
 */
