@@ -45,6 +45,10 @@ in
           title = "Common.css";
           namespace = "MediaWiki";
         };
+        "common.js.wiki" = {
+          title = "Common.js";
+          namespace = "MediaWiki";
+        };
       };
     };
   };
