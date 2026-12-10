@@ -36,6 +36,10 @@
                 title = "Wiki Sync Test Page";
                 namespace = "";
               };
+              "common.js.wiki" = {
+                title = "Common.js";
+                namespace = "MediaWiki";
+              };
             };
           };
         };
@@ -64,10 +68,16 @@
 
     # Check that the test page was created on the wiki
     print("Checking if test page was created...")
+    wiki.wait_until_succeeds("journalctl -u wiki-pages-sync | grep -q 'Wiki synchronization completed'")
     test_page = wiki.succeed("curl -s http://nixos-wiki.example.com/wiki/Wiki_Sync_Test_Page")
 
     # Check for title in HTML
     assert "Automatic synchronization from git repository" in test_page, f"Expected title not found in test page: {test_page}"
+
+    with subtest("MediaWiki:Common.js is synced and parses"):
+        js = wiki.succeed("curl -sf 'http://nixos-wiki.example.com/w/load.php?modules=site&only=scripts'")
+        assert "ca-ban-nuke" in js, js[:2000]
+        assert "parse error" not in js, js[:2000]
 
     with subtest("nginx cannot autoload the sctp module"):
         wiki.fail("runuser -u nginx -- python3 -c 'import socket; socket.socket(socket.AF_INET, socket.SOCK_STREAM, 132)'")

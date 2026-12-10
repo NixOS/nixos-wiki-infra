@@ -1,0 +1,78 @@
+// "Ban & nuke" in the page actions menu of User:, User talk: and
+// Special:Contributions pages, for users who can block, delete and roll back:
+// one click blocks the account and removes everything it wrote.
+mw.loader.using(['mediawiki.util', 'mediawiki.api']).then(function () {
+  const user = mw.config.get('wgRelevantUserName');
+  if (!user || mw.user.isAnon() || user === mw.user.getName()) {
+    return;
+  }
+  mw.user.getRights().then(function (rights) {
+    if (!['block', 'delete', 'rollback'].every((r) => rights.includes(r))) {
+      return;
+    }
+    const link = mw.util.addPortletLink('p-cactions', '#', 'Ban & nuke', 'ca-ban-nuke',
+      'Block ' + user + ', delete the pages they created, roll back their other edits');
+    if (!link) {
+      return; // skin without a page actions menu
+    }
+    link.addEventListener('click', function (e) {
+      e.preventDefault();
+      banNuke(user);
+    });
+  });
+
+  async function banNuke(user) {
+    const api = new mw.Api();
+    const contribs = [];
+    let cont = {};
+    do {
+      const r = await api.get(Object.assign({
+        action: 'query', list: 'usercontribs', ucuser: user,
+        ucprop: 'title|flags', uclimit: 'max', formatversion: 2
+      }, cont));
+      contribs.push(...r.query.usercontribs);
+      cont = r.continue;
+    } while (cont);
+
+    // Pages they created are deleted, pages where they made the latest edit
+    // are rolled back, the rest has newer edits by others: listed for a manual look.
+    const created = new Set(contribs.filter((c) => c.new).map((c) => c.title));
+    const top = new Set(contribs.filter((c) => c.top && !created.has(c.title)).map((c) => c.title));
+    const manual = new Set(contribs.map((c) => c.title).filter((t) => !created.has(t) && !top.has(t)));
+
+    if (!confirm('Ban & nuke ' + user + '?\n\n' +
+      '- block indefinitely (no account creation, no email, autoblock)\n' +
+      '- delete ' + created.size + ' page(s) they created\n' +
+      '- roll back their edits on ' + top.size + ' page(s)\n' +
+      '- ' + manual.size + ' page(s) have newer edits by others and are left alone')) {
+      return;
+    }
+
+    const failed = [];
+    const done = { block: 0, delete: 0, rollback: 0 };
+    const run = (what, params) => api.postWithToken(params.action === 'rollback' ? 'rollback' : 'csrf', params)
+      .then(() => done[params.action]++, (code) => failed.push(what + ': ' + code));
+    await run('block', {
+      action: 'block', user: user, expiry: 'infinite', reason: 'spam',
+      nocreate: 1, noemail: 1, autoblock: 1, reblock: 1
+    });
+    for (const title of created) {
+      await run('delete ' + title, { action: 'delete', title: title, reason: 'spam' });
+    }
+    for (const title of top) {
+      await run('rollback ' + title, { action: 'rollback', title: title, user: user, summary: 'spam', markbot: 1 });
+    }
+
+    const report = $('<div>').append($('<p>').text(user + (done.block ? ' blocked, ' : ' NOT blocked, ') +
+      done.delete + ' page(s) deleted, ' + done.rollback + ' rolled back' + (failed.length ? ', ' + failed.length + ' failed:' : '.')));
+    if (failed.length) {
+      report.append($('<ul>').append(failed.map((f) => $('<li>').text(f))));
+    }
+    if (manual.size) {
+      report.append($('<p>').text('Check by hand (newer edits by others):'),
+        $('<ul>').append([...manual].map((t) => $('<li>').append(
+          $('<a>').attr('href', mw.util.getUrl(t, { action: 'history' })).text(t)))));
+    }
+    mw.notify(report, { autoHide: false, title: 'Ban & nuke' });
+  }
+});
