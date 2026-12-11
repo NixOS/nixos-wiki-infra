@@ -1,6 +1,6 @@
-// "Ban & nuke" in the page actions menu of User:, User talk: and
-// Special:Contributions pages, for users who can block, delete and roll back:
-// one click blocks the account and removes everything it wrote.
+// "Ban & nuke" on User:, User talk: and Special:Contributions pages, for users
+// who can block, delete and roll back: one click blocks the account and
+// removes everything it wrote.
 mw.loader.using(['mediawiki.util', 'mediawiki.api']).then(function () {
   const user = mw.config.get('wgRelevantUserName');
   if (!user || mw.user.isAnon() || user === mw.user.getName()) {
@@ -10,10 +10,21 @@ mw.loader.using(['mediawiki.util', 'mediawiki.api']).then(function () {
     if (!['block', 'delete', 'rollback'].every((r) => rights.includes(r))) {
       return;
     }
-    const link = mw.util.addPortletLink('p-cactions', '#', 'Ban & nuke', 'ca-ban-nuke',
-      'Block ' + user + ', delete the pages they created, roll back their other edits');
+    const tooltip = 'Block ' + user + ', delete the pages they created, roll back their other edits';
+    // Special:Contributions: next to "talk | block log | ...", which every skin
+    // shows (Minerva, the mobile skin, has no page actions on special pages).
+    // User pages: the page actions menu, "More" in Vector, "..." in Minerva.
+    const tools = document.querySelector('.mw-contributions-user-tools .mw-changeslist-links');
+    let link;
+    if (tools) {
+      link = $('<a>').attr({ href: '#', id: 'ca-ban-nuke', title: tooltip }).text('Ban & nuke')[0];
+      tools.append($('<span>').append(link)[0]);
+    } else {
+      link = mw.util.addPortletLink('p-cactions', '#', 'Ban & nuke', 'ca-ban-nuke', tooltip) ||
+        mw.util.addPortletLink('p-tb', '#', 'Ban & nuke', 'ca-ban-nuke', tooltip);
+    }
     if (!link) {
-      return; // skin without a page actions menu
+      return;
     }
     link.addEventListener('click', function (e) {
       e.preventDefault();
