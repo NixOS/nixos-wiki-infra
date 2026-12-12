@@ -1,27 +1,27 @@
 { fetchzip }: {
   "MobileFrontend" = fetchzip {
-    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/MobileFrontend-REL1_46-5a895cd.tar.gz/MobileFrontend-REL1_46-5a895cd.tar.gz";
-    hash = "sha256-t1ukeLYhVE78Ly8k8ko61rC1E8akiYGJVz/cD7hFmsc=";
+    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/MobileFrontend-REL1_46-de4acf8.tar.gz/MobileFrontend-REL1_46-de4acf8.tar.gz";
+    hash = "sha256-IV6gs0pUwixQpXaqe3FkYbN2BT6NKk8ZvvvVrPCC5bk=";
   };
   "DarkMode" = fetchzip {
-    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/DarkMode-REL1_46-f7ae12c.tar.gz/DarkMode-REL1_46-f7ae12c.tar.gz";
-    hash = "sha256-dmKCGDLcBKDEnRl9Ez2iHxqMEa1rwLQXv0SX8CHDGvU=";
+    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/DarkMode-REL1_46-71dd9a0.tar.gz/DarkMode-REL1_46-71dd9a0.tar.gz";
+    hash = "sha256-POmHHFkGTxh4CbMPCfBxDiWIs+8MJtCFoJjA0lsd8cs=";
   };
   "QuickInstantCommons" = fetchzip {
     url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/QuickInstantCommons-REL1_46-b9969b1.tar.gz/QuickInstantCommons-REL1_46-b9969b1.tar.gz";
     hash = "sha256-mEBkkDF5vze/1kaOAM/hd3h1MTC89eAHjKvMZxVN/NU=";
   };
   "Translate" = fetchzip {
-    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/Translate-REL1_46-db85a40.tar.gz/Translate-REL1_46-db85a40.tar.gz";
-    hash = "sha256-R+7KzG6WgOZLBUTC7OXR4p6l4foRg1cXI6ZT/kYWv9Q=";
+    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/Translate-REL1_46-5c5899f.tar.gz/Translate-REL1_46-5c5899f.tar.gz";
+    hash = "sha256-N3OTu32WPf/u8LrpROoneeGHUJ9AC3PR+e2XEJTOsqk=";
   };
   "UniversalLanguageSelector" = fetchzip {
-    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/UniversalLanguageSelector-REL1_46-584a24c.tar.gz/UniversalLanguageSelector-REL1_46-584a24c.tar.gz";
-    hash = "sha256-BqAJUuAflBPKHC577+Oo4DsizywH6IW2ZB4l1oEyZms=";
+    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/UniversalLanguageSelector-REL1_46-45d6cda.tar.gz/UniversalLanguageSelector-REL1_46-45d6cda.tar.gz";
+    hash = "sha256-fsPCcPoXdPSG7ewEvSyKg51DrjwtJv8TSSaHJdAEZtQ=";
   };
   "Description2" = fetchzip {
-    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/Description2-REL1_46-6034e76.tar.gz/Description2-REL1_46-6034e76.tar.gz";
-    hash = "sha256-RKjkeTRjx8VAmR0frphI9FNT3UH4tEyHyQhzqOMg48c=";
+    url = "https://github.com/NixOS/nixos-wiki-infra/releases/download/Description2-REL1_46-1adca5f.tar.gz/Description2-REL1_46-1adca5f.tar.gz";
+    hash = "sha256-F103Ipch9jXYsljAO8il6q/zXbsL5AuT0n8mcbA7ozo=";
   };
   "AuthManagerOAuth" = fetchzip {
     url = "https://github.com/Mic92/AuthManagerOAuth/releases/download/v0.3.3-nixos.1/AuthManagerOAuth.zip";
