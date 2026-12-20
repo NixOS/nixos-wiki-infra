@@ -10,7 +10,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "${SCRIPT_DIR}/logging.sh"
 
 WIKI_HOST="wiki.nixos.org"
-SSH_TARGET="root@${WIKI_HOST}"
+SSH_TARGET="root@he1.${WIKI_HOST}"
 MAX_SSH_WAIT_ATTEMPTS=30 # 30 attempts * 10 seconds = 5 minutes max wait
 SSH_WAIT_INTERVAL=10
 
