@@ -100,6 +100,8 @@ in
         Linter = null; # Dependency of DiscussionTools
         Echo = null; # Dependency of DiscussionTools
         TemplateData = null;
+        WikiEditor = null; # enables syntax highlighting in wikitext editor
+        CodeMirror = null; # provides toolbar to wikitext editor
         Description2 = pkgs.fetchzip {
           url = "https://extdist.wmflabs.org/dist/extensions/Description2-REL1_43-50e2aef.tar.gz";
           hash = "sha256-ciUEUcg4tsgpvohuLYztFaGNBowR7p1dIKnNp4ooKtA=";
@@ -272,6 +274,9 @@ in
         # nginx decides mobile vs. desktop (see $mf_is_mobile) and passes it as
         # AMF_DEVICE_IS_MOBILE so MobileFrontend and the cache key never disagree.
         $wgMFAutodetectMobileView = true;
+
+        # Enables use of CodeMirror by default in wikitext, but still allow users to disable it
+        $wgDefaultUserOptions['usecodemirror'] = true;
       '';
     };
 
